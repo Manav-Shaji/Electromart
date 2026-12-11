@@ -1,15 +1,15 @@
 import { Card, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
-function ProductCard({ product, onAddToCart, quantityInCart }) {
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
+import { formatPrice } from "../utils/formatPrice";
 
+function ProductCard({
+  product,
+  onAddToCart,
+  quantityInCart,
+  isFavorite,
+  onToggleFavorite,
+}) {
   const getStockStatus = () => {
     if (product.stock === 0) {
       return {
@@ -60,6 +60,17 @@ function ProductCard({ product, onAddToCart, quantityInCart }) {
         <span className={`badge product-stock ${stockStatus.className}`}>
           {stockStatus.label}
         </span>
+        <button
+          className="product-favorite-button"
+          type="button"
+          aria-label={isFavorite ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}
+          aria-pressed={isFavorite}
+          onClick={() => onToggleFavorite(product.id)}
+        >
+          <svg viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+          </svg>
+        </button>
       </div>
       <Card.Body className="d-flex flex-column">
         <p className="product-category">{product.category}</p>

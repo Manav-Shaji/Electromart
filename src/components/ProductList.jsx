@@ -1,7 +1,7 @@
 import { Row, Col } from "react-bootstrap";
 import ProductCard from "./ProductCard";
 
-function ProductList({ products, onAddToCart, cart }) {
+function ProductList({ products, onAddToCart, cart, favorites, onToggleFavorite }) {
   return (
     <Row className="g-4">
       {products.map((product) => (
@@ -9,6 +9,8 @@ function ProductList({ products, onAddToCart, cart }) {
           <ProductCard
             product={product}
             onAddToCart={onAddToCart}
+            isFavorite={favorites.includes(product.id)}
+            onToggleFavorite={onToggleFavorite}
             quantityInCart={
               cart.find((item) => item.id === product.id)?.quantity ?? 0
             }

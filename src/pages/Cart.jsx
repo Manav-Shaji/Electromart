@@ -6,6 +6,11 @@ import CartItem from "../components/CartItem";
 import CartSummary from "../components/CartSummary";
 
 function Cart({ cart, cartCount, onUpdateQuantity }) {
+  const cartHeading =
+    cartCount === 0
+      ? "Your next favorite is just around the corner."
+      : `${cartCount} ${cartCount === 1 ? "item" : "items"} ready when you are.`;
+
   return (
     <>
       <AppNavbar cartCount={cartCount} />
@@ -14,11 +19,7 @@ function Cart({ cart, cartCount, onUpdateQuantity }) {
         <header className="cart-heading">
           <span className="eyebrow">Your selection</span>
           <h1>Shopping cart</h1>
-          <p>
-            {cartCount === 0
-              ? "Your next favorite is just around the corner."
-              : `${cartCount} ${cartCount === 1 ? "item" : "items"} ready when you are.`}
-          </p>
+          <p>{cartHeading}</p>
         </header>
 
         {cart.length > 0 ? (

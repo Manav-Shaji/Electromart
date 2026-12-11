@@ -1,14 +1,8 @@
 import { Card } from "react-bootstrap";
 
-function CartSummary({ cart }) {
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
+import { formatPrice } from "../utils/formatPrice";
 
+function CartSummary({ cart }) {
   const distinctProducts = cart.length;
 
   const totalUnits = cart.reduce((total, item) => total + item.quantity, 0);

@@ -1,14 +1,8 @@
 import { Card, Button, Row, Col } from "react-bootstrap";
 
-function CartItem({ item, onUpdateQuantity }) {
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
+import { formatPrice } from "../utils/formatPrice";
 
+function CartItem({ item, onUpdateQuantity }) {
   return (
     <Card as="article" className="cart-item mb-3">
       <Card.Body>

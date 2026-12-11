@@ -7,9 +7,60 @@ import FilterPanel from "../components/FilterPanel";
 import SortDropdown from "../components/SortDropdown";
 import ProductList from "../components/ProductList";
 
-import products from "../data/products";
+function matchesSearch(product, search) {
+  const searchText = search.toLowerCase();
+  return (
+    product.name.toLowerCase().includes(searchText) ||
+    product.brand.toLowerCase().includes(searchText)
+  );
+}
 
-function Home({ onAddToCart, cart, cartCount }) {
+function matchesFilters(product, filters) {
+  const matchesCategory =
+    filters.category === "All" || product.category === filters.category;
+  const matchesBrand =
+    filters.brand === "All" || product.brand === filters.brand;
+  const matchesStock =
+    filters.stock === "All" ||
+    (filters.stock === "In Stock" && product.stock > 0) ||
+    (filters.stock === "Out of Stock" && product.stock === 0);
+
+  return matchesCategory && matchesBrand && matchesStock;
+}
+
+function sortProducts(productsToSort, sortOption) {
+  const sortedProducts = [...productsToSort];
+
+  sortedProducts.sort((firstProduct, secondProduct) => {
+    switch (sortOption) {
+      case "price-asc":
+        return firstProduct.price - secondProduct.price;
+      case "price-desc":
+        return secondProduct.price - firstProduct.price;
+      case "rating-asc":
+        return firstProduct.rating - secondProduct.rating;
+      case "rating-desc":
+        return secondProduct.rating - firstProduct.rating;
+      case "name-asc":
+        return firstProduct.name.localeCompare(secondProduct.name);
+      case "name-desc":
+        return secondProduct.name.localeCompare(firstProduct.name);
+      default:
+        return 0;
+    }
+  });
+
+  return sortedProducts;
+}
+
+function Home({
+  products,
+  onAddToCart,
+  cart,
+  cartCount,
+  favorites,
+  onToggleFavorite,
+}) {
   const [search, setSearch] = useState("");
 
   const [filters, setFilters] = useState({
@@ -22,49 +73,11 @@ function Home({ onAddToCart, cart, cartCount }) {
   const featuredProduct =
     products.find((product) => product.isFeatured) ?? products[0];
 
-  const filteredProducts = products.filter((product) => {
-    const searchMatch =
-      product.name.toLowerCase().includes(search.toLowerCase()) ||
-      product.brand.toLowerCase().includes(search.toLowerCase());
-
-    const categoryMatch =
-      filters.category === "All" || product.category === filters.category;
-
-    const brandMatch =
-      filters.brand === "All" || product.brand === filters.brand;
-
-    const stockMatch =
-      filters.stock === "All" ||
-      (filters.stock === "In Stock" && product.stock > 0) ||
-      (filters.stock === "Out of Stock" && product.stock === 0);
-
-    return searchMatch && categoryMatch && brandMatch && stockMatch;
-  });
-
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    switch (sortOption) {
-      case "price-asc":
-        return a.price - b.price;
-
-      case "price-desc":
-        return b.price - a.price;
-
-      case "rating-asc":
-        return a.rating - b.rating;
-
-      case "rating-desc":
-        return b.rating - a.rating;
-
-      case "name-asc":
-        return a.name.localeCompare(b.name);
-
-      case "name-desc":
-        return b.name.localeCompare(a.name);
-
-      default:
-        return 0;
-    }
-  });
+  const filteredProducts = products.filter(
+    (product) =>
+      matchesSearch(product, search) && matchesFilters(product, filters),
+  );
+  const sortedProducts = sortProducts(filteredProducts, sortOption);
 
   const hasActiveFilters =
     search.trim() !== "" ||
@@ -210,6 +223,8 @@ function Home({ onAddToCart, cart, cartCount }) {
                 products={sortedProducts}
                 onAddToCart={onAddToCart}
                 cart={cart}
+                favorites={favorites}
+                onToggleFavorite={onToggleFavorite}
               />
             ) : (
               <div className="empty-results">

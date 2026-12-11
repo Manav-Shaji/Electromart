@@ -2,17 +2,16 @@ import { Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 
 import AppNavbar from "../components/Navbar";
-import products from "../data/products";
+import { formatPrice } from "../utils/formatPrice";
 
-function formatPrice(price) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
-function ProductDetails({ onAddToCart, cart, cartCount }) {
+function ProductDetails({
+  products,
+  onAddToCart,
+  cart,
+  cartCount,
+  favorites,
+  onToggleFavorite,
+}) {
   const { id } = useParams();
   const product = products.find((item) => item.id === Number(id));
   const quantityInCart =
@@ -108,6 +107,15 @@ function ProductDetails({ onAddToCart, cart, cartCount }) {
               <p className="product-details__description">
                 {product.description}
               </p>
+
+              <button
+                type="button"
+                className="button-secondary product-details__favorite"
+                aria-pressed={favorites.includes(product.id)}
+                onClick={() => onToggleFavorite(product.id)}
+              >
+                {favorites.includes(product.id) ? "Remove from favorites" : "Save to favorites"}
+              </button>
 
               <div className="product-details__price-row">
                 <strong>{formatPrice(product.price)}</strong>

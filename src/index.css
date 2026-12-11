@@ -14,9 +14,26 @@
   --line: #e8e6df;
   --accent: #c24d2c;
   --accent-dark: #9e3b20;
+  --accent-foreground: #fff;
+  --success-text: #35533c;
+  --error-text: #8d3930;
   --sage: #e7ece4;
   --serif: "Newsreader", Georgia, serif;
   --radius-card: 18px;
+}
+
+:root[data-theme="dark"] {
+  --ink: #ecece6;
+  --muted: #b4b7af;
+  --paper: #191b18;
+  --surface: #232520;
+  --line: #393b35;
+  --accent: #d86b48;
+  --accent-dark: #ef9a7b;
+  --accent-foreground: #20231f;
+  --success-text: #a8d5ad;
+  --error-text: #ffb4ab;
+  --sage: #30352d;
 }
 
 * {
@@ -76,7 +93,7 @@ h6 {
 }
 
 ::selection {
-  color: #fff;
+  color: var(--accent-foreground);
   background: var(--accent);
 }
 
