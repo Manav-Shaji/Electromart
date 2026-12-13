@@ -1,6 +1,7 @@
 import { Container, Navbar, Nav, NavDropdown } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { NavLink, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { toggleTheme } from "../redux/themeSlice.js";
 import { userLogout } from "../redux/userSlice.js";
 
@@ -14,6 +15,7 @@ function AppNavbar({ cartCount = 0 }) {
 
   const handleLogout = () => {
     dispatch(userLogout());
+    toast.info("You have been logged out.");
     navigate("/");
   };
 

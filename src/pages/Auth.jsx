@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Formik } from "formik";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 import AppNavbar from "../components/Navbar";
 import {
@@ -19,7 +20,6 @@ function Auth({ cartCount }) {
   const [mode, setMode] = useState(
     location.pathname === "/register" ? "register" : "login",
   );
-  const [message, setMessage] = useState("");
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.user.currentUser);
@@ -31,17 +31,16 @@ function Auth({ cartCount }) {
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
-    setMessage("");
-    navigate(nextMode === "register" ? "/register" : "/login");
+    navigate(nextMode === "register" ? "/register" : "/login", {
+      state: location.state,
+    });
   };
 
   const handleSubmit = (values) => {
-    setMessage("");
-
     if (mode === "register") {
       const email = values.email.trim().toLowerCase();
       if (users.some((account) => account.email === email)) {
-        setMessage("An account already exists with this email.");
+        toast.error("An account already exists with this email.");
         return;
       }
 
@@ -54,7 +53,8 @@ function Auth({ cartCount }) {
       };
       dispatch(userRegister({ ...profile, password: values.password }));
       dispatch(userLogin(profile));
-      navigate("/profile");
+      toast.success("Registration successful.");
+      navigate(location.state?.from || "/profile");
       return;
     }
 
@@ -63,7 +63,7 @@ function Auth({ cartCount }) {
       (item) => item.email === email && item.password === values.password,
     );
     if (!account) {
-      setMessage("Email or password is incorrect.");
+      toast.error("Email or password is incorrect.");
       return;
     }
 
@@ -76,6 +76,7 @@ function Auth({ cartCount }) {
         role: account.role === "admin" ? "admin" : "user",
       }),
     );
+    toast.success("Login successful.");
     navigate(location.state?.from || "/");
   };
 
@@ -163,8 +164,7 @@ function Auth({ cartCount }) {
               }) => (
                 <form
                   onSubmit={handleSubmit}
-                  noValidate
-                  onChange={() => setMessage("")}>
+                  noValidate>
                   {mode === "register" && (
                     <div className="auth-field">
                       <label htmlFor="auth-name">Full name</label>
@@ -246,12 +246,6 @@ function Auth({ cartCount }) {
                           )}
                       </div>
                     </>
-                  )}
-
-                  {message && (
-                    <p className="auth-message" role="alert">
-                      {message}
-                    </p>
                   )}
 
                   <button type="submit" className="button-primary auth-submit">

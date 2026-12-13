@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 import AppNavbar from "../components/Navbar";
 
@@ -11,7 +12,6 @@ function Profile({ cartCount }) {
   const users = useSelector((state) => state.user.users);
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [profileError, setProfileError] = useState("");
   const navigate = useNavigate();
 
@@ -25,7 +25,6 @@ function Profile({ cartCount }) {
     const name = String(formData.get("name")).trim();
 
     if (!name) {
-      setSaved(false);
       setProfileError("Please enter a name that is not only whitespace.");
       setIsEditing(true);
       return;
@@ -37,7 +36,6 @@ function Profile({ cartCount }) {
       (account) => account.email !== user.email && account.email === email,
     );
     if (emailIsUsed) {
-      setSaved(false);
       setProfileError("An account already exists with this email.");
       setIsEditing(true);
       return;
@@ -53,17 +51,17 @@ function Profile({ cartCount }) {
       },
     }));
     setIsEditing(false);
-    setSaved(true);
+    toast.success("Profile updated successfully.");
   };
 
   const handleLogout = () => {
     dispatch(userLogout());
+    toast.info("You have been logged out.");
     navigate("/auth");
   };
 
   const handleCancel = () => {
     setProfileError("");
-    setSaved(false);
     setIsEditing(false);
   };
 
@@ -118,10 +116,6 @@ function Profile({ cartCount }) {
                 </button>
               )}
             </div>
-
-            {saved && !isEditing && (
-              <p className="profile-saved" role="status">Profile updated successfully.</p>
-            )}
 
             {isEditing ? (
               <form className="profile-form" onSubmit={handleSubmit}>

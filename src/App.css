@@ -1126,13 +1126,6 @@
   background: var(--paper);
 }
 
-.profile-saved {
-  margin: -6px 0 16px;
-  color: var(--success-text);
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
 .profile-error {
   grid-column: 1 / -1;
   margin: 0;
