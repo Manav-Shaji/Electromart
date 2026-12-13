@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { Container, Form, Table } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, Navigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import AppNavbar from "../components/Navbar";
 import { formatPrice } from "../utils/formatPrice";
@@ -9,24 +9,19 @@ import { changeUserRole } from "../redux/userSlice.js";
 import { productDeleted } from "../redux/productsSlice.js";
 
 function Admin({ cartCount }) {
-  const user = useSelector((state) => state.user.currentUser);
   const users = useSelector((state) => state.user.users);
   const products = useSelector((state) => state.products);
   const dispatch = useDispatch();
-  const [roleMessage, setRoleMessage] = useState("");
-
-  if (!user || user.role !== "admin") {
-    return <Navigate to="/" replace />;
-  }
 
   const handleRoleChange = (email, role) => {
     dispatch(changeUserRole({ email, role }));
-    setRoleMessage("User role updated.");
+    toast.success("User role updated.");
   };
 
   const handleDeleteProduct = (product) => {
     if (window.confirm(`Delete ${product.name} from the catalog?`)) {
       dispatch(productDeleted(product.id));
+      toast.success("Product removed from the catalog.");
     }
   };
 
@@ -79,11 +74,6 @@ function Admin({ cartCount }) {
             <p className="section-eyebrow">Administration</p>
             <h2>User list</h2>
           </header>
-          {roleMessage && (
-            <p className="text-muted" role="status">
-              {roleMessage}
-            </p>
-          )}
           <div className="admin-table-panel">
             <div className="table-responsive">
               <Table bordered hover className="admin-table mb-0">

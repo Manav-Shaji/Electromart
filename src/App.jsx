@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { ToastContainer, toast } from "react-toastify";
 import "./App.css";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
@@ -10,6 +11,8 @@ import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
 import AdminAddProduct from "./pages/AdminAddProduct";
 import Favorites from "./pages/Favorites";
+import Protect from "./utils/Protect";
+import Unauthorized from "./pages/Unauthorized";
 import { favoriteToggled } from "./redux/userSlice.js";
 
 const CART_STORAGE_KEY = "electromart-cart";
@@ -78,16 +81,30 @@ function App() {
   const favorites = useSelector(
     (state) => state.user.favoritesByUser[favoritesKey] || [],
   );
-  const toggleFavorite = (productId) => dispatch(favoriteToggled(productId));
+  const toggleFavorite = (productId) => {
+    const isFavorite = favorites.includes(productId);
+    dispatch(favoriteToggled(productId));
+    if (isFavorite) {
+      toast.info("Removed from favorites.");
+    } else {
+      toast.success("Added to favorites.");
+    }
+  };
   const [cart, setCart] = useState(() => readSavedCart(products));
   const cartRef = useRef(cart);
 
   const addToCart = (product) => {
-    if (product.stock <= 0) return;
+    if (product.stock <= 0) {
+      toast.error("This product is out of stock.");
+      return;
+    }
 
     const currentCart = cartRef.current;
     const existingItem = currentCart.find((item) => item.id === product.id);
-    if (existingItem && existingItem.quantity >= product.stock) return;
+    if (existingItem && existingItem.quantity >= product.stock) {
+      toast.error("You have reached the available stock limit.");
+      return;
+    }
 
     const nextCart = existingItem
       ? currentCart.map((item) =>
@@ -99,7 +116,11 @@ function App() {
 
     cartRef.current = nextCart;
     setCart(nextCart);
-    saveCart(nextCart);
+    if (!saveCart(nextCart)) {
+      toast.warning("Cart updated for this visit but could not be saved.");
+      return;
+    }
+    toast.success(`${product.name} added to cart.`);
   };
 
   const updateQuantity = (productId, change) => {
@@ -125,6 +146,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ToastContainer position="top-right" autoClose={2000} />
       <Routes>
         <Route
           path="/"
@@ -179,6 +201,11 @@ function App() {
             />
           }
         />
+        <Route
+          path="/unauthorized"
+          element={<Unauthorized cartCount={cartCount} />}
+        />
+        <Route element={<Protect />}>
         <Route path="/admin" element={<Admin cartCount={cartCount} />} />
         <Route
           path="/Admin/ListProducts"
@@ -192,6 +219,7 @@ function App() {
           path="/admin/products/:id/edit"
           element={<AdminAddProduct cartCount={cartCount} />}
         />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

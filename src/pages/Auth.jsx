@@ -76,7 +76,7 @@ function Auth({ cartCount }) {
         role: account.role === "admin" ? "admin" : "user",
       }),
     );
-    navigate("/profile");
+    navigate(location.state?.from || "/");
   };
 
   const initialValues =

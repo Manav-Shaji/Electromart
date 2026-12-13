@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import { Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import AppNavbar from "../components/Navbar";
 import { productAdded, productUpdated } from "../redux/productsSlice.js";
@@ -46,16 +47,11 @@ const productSchema = Yup.object({
 
 function AdminAddProduct({ cartCount }) {
   const { id } = useParams();
-  const user = useSelector((state) => state.user.currentUser);
   const product = useSelector((state) =>
     state.products.find((item) => item.id === Number(id)),
   );
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  if (!user || user.role !== "admin") {
-    return <Navigate to="/" replace />;
-  }
 
   if (id && !product) {
     return <Navigate to="/admin" replace />;
@@ -77,6 +73,11 @@ function AdminAddProduct({ cartCount }) {
       description: values.description.trim(),
     };
     dispatch(product ? productUpdated(updatedProduct) : productAdded(updatedProduct));
+    if (product) {
+      toast.success("Product updated.");
+    } else {
+      toast.success("Product added to the catalog.");
+    }
     navigate("/admin");
   };
 
