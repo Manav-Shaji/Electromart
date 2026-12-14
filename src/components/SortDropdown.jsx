@@ -7,7 +7,7 @@ function SortDropdown({ sortOption, onSortChange }) {
       <Form.Select
         id="sort-products"
         value={sortOption}
-        onChange={(e) => onSortChange(e.target.value)}>
+        onChange={(event) => onSortChange(event.target.value)}>
         <option value="default">Recommended</option>
         <option value="price-asc">Price: low to high</option>
         <option value="price-desc">Price: high to low</option>

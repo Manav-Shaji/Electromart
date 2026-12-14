@@ -5,8 +5,8 @@ function FilterPanel({ filters, onFilterChange, products }) {
   const categories = [...new Set(products.map((product) => product.category))];
   const hasOutOfStockProducts = products.some((product) => product.stock === 0);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
     onFilterChange((previous) => ({
       ...previous,

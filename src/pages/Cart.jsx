@@ -6,10 +6,12 @@ import CartItem from "../components/CartItem";
 import CartSummary from "../components/CartSummary";
 
 function Cart({ cart, cartCount, onUpdateQuantity }) {
-  const cartHeading =
-    cartCount === 0
-      ? "Your next favorite is just around the corner."
-      : `${cartCount} ${cartCount === 1 ? "item" : "items"} ready when you are.`;
+  let cartHeading = "Your next favorite is just around the corner.";
+  if (cartCount === 1) {
+    cartHeading = "1 item ready when you are.";
+  } else if (cartCount > 1) {
+    cartHeading = `${cartCount} items ready when you are.`;
+  }
 
   return (
     <>

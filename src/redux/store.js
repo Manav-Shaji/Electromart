@@ -6,41 +6,11 @@ import userReducer from "./userSlice.js";
 const USER_STORAGE_KEY = "electromart-user-state";
 const PRODUCTS_STORAGE_KEY = "electromart-products";
 
-function loadUserState() {
+export function loadFromStorage(key, fallback) {
   try {
-    const savedState = localStorage.getItem(USER_STORAGE_KEY);
-    if (!savedState) {
-      return { users: [], currentUser: null, favoritesByUser: {} };
-    }
-
-    const userState = JSON.parse(savedState);
-    if (
-      !userState ||
-      typeof userState !== "object" ||
-      !Array.isArray(userState.users)
-    ) {
-      throw new TypeError("Saved ElectroMart user state is invalid.");
-    }
-
-    return {
-      ...userState,
-      favoritesByUser:
-        userState.favoritesByUser &&
-        typeof userState.favoritesByUser === "object" &&
-        !Array.isArray(userState.favoritesByUser)
-          ? Object.fromEntries(
-              Object.entries(userState.favoritesByUser)
-                .filter(([, ids]) => Array.isArray(ids))
-                .map(([email, ids]) => [
-                  email,
-                  [...new Set(ids.filter(Number.isSafeInteger))],
-                ]),
-            )
-          : {},
-    };
-  } catch (error) {
-    console.error("Could not read saved ElectroMart account data.", error);
-    return { users: [], currentUser: null, favoritesByUser: {} };
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
   }
 }
 
@@ -51,7 +21,11 @@ const store = configureStore({
     products: productsReducer,
   },
   preloadedState: {
-    user: loadUserState(),
+    user: loadFromStorage(USER_STORAGE_KEY, {
+      users: [],
+      currentUser: null,
+      favoritesByUser: {},
+    }),
   },
 });
 
@@ -61,13 +35,9 @@ document.documentElement.dataset.theme = currentTheme;
 store.subscribe(() => {
   const state = store.getState();
 
-  try {
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(state.user));
-    localStorage.setItem("theme", state.theme.mode);
-    localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(state.products));
-  } catch (error) {
-    console.error("Could not save ElectroMart application state.", error);
-  }
+  localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(state.user));
+  localStorage.setItem("theme", state.theme.mode);
+  localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(state.products));
 
   if (state.theme.mode !== currentTheme) {
     currentTheme = state.theme.mode;

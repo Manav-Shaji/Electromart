@@ -7,27 +7,6 @@ import FilterPanel from "../components/FilterPanel";
 import SortDropdown from "../components/SortDropdown";
 import ProductList from "../components/ProductList";
 
-function matchesSearch(product, search) {
-  const searchText = search.toLowerCase();
-  return (
-    product.name.toLowerCase().includes(searchText) ||
-    product.brand.toLowerCase().includes(searchText)
-  );
-}
-
-function matchesFilters(product, filters) {
-  const matchesCategory =
-    filters.category === "All" || product.category === filters.category;
-  const matchesBrand =
-    filters.brand === "All" || product.brand === filters.brand;
-  const matchesStock =
-    filters.stock === "All" ||
-    (filters.stock === "In Stock" && product.stock > 0) ||
-    (filters.stock === "Out of Stock" && product.stock === 0);
-
-  return matchesCategory && matchesBrand && matchesStock;
-}
-
 function sortProducts(productsToSort, sortOption) {
   const sortedProducts = [...productsToSort];
 
@@ -73,10 +52,33 @@ function Home({
   const featuredProduct =
     products.find((product) => product.isFeatured) ?? products[0];
 
-  const filteredProducts = products.filter(
-    (product) =>
-      matchesSearch(product, search) && matchesFilters(product, filters),
-  );
+  let filteredProducts = [...products];
+  if (search !== "") {
+    const searchText = search.toLowerCase();
+    filteredProducts = filteredProducts.filter(
+      (product) =>
+        product.name.toLowerCase().includes(searchText) ||
+        product.brand.toLowerCase().includes(searchText),
+    );
+  }
+  if (filters.category !== "All") {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.category === filters.category,
+    );
+  }
+  if (filters.brand !== "All") {
+    filteredProducts = filteredProducts.filter(
+      (product) => product.brand === filters.brand,
+    );
+  }
+  if (filters.stock === "In Stock") {
+    filteredProducts = filteredProducts.filter((product) => product.stock > 0);
+  } else if (filters.stock === "Out of Stock") {
+    filteredProducts = filteredProducts.filter((product) => product.stock === 0);
+  } else if (filters.stock !== "All") {
+    filteredProducts = [];
+  }
+
   const sortedProducts = sortProducts(filteredProducts, sortOption);
 
   const hasActiveFilters =

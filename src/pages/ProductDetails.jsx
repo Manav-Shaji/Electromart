@@ -39,18 +39,19 @@ function ProductDetails({
     );
   }
 
-  const actionLabel = isOutOfStock
-    ? "Out of Stock"
-    : isAtStockLimit
-      ? "Max in cart"
-      : "Add to Cart";
+  let actionLabel = "Add to Cart";
+  if (isOutOfStock) {
+    actionLabel = "Out of Stock";
+  } else if (isAtStockLimit) {
+    actionLabel = "Max in cart";
+  }
 
-  const stockLabel =
-    product.stock === 0
-      ? "Currently unavailable"
-      : product.stock <= 5
-        ? `Only ${product.stock} left`
-        : "In stock and ready to ship";
+  let stockLabel = "In stock and ready to ship";
+  if (product.stock === 0) {
+    stockLabel = "Currently unavailable";
+  } else if (product.stock <= 5) {
+    stockLabel = `Only ${product.stock} left`;
+  }
 
   return (
     <>

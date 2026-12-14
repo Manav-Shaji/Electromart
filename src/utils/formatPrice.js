@@ -1,7 +1,3 @@
 export function formatPrice(price) {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(price);
+  return `₹${price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 }

@@ -10,36 +10,66 @@ function ProductCard({
   isFavorite,
   onToggleFavorite,
 }) {
-  const getStockStatus = () => {
-    if (product.stock === 0) {
-      return {
-        label: "Out of Stock",
-        className: "product-stock--out",
-      };
-    }
-
-    if (product.stock <= 5) {
-      return {
-        label: `Only ${product.stock} left`,
-        className: "product-stock--low",
-      };
-    }
-
-    return {
+  let stockStatus;
+  if (product.stock === 0) {
+    stockStatus = {
+      label: "Out of Stock",
+      className: "product-stock--out",
+    };
+  } else if (product.stock <= 5) {
+    stockStatus = {
+      label: `Only ${product.stock} left`,
+      className: "product-stock--low",
+    };
+  } else {
+    stockStatus = {
       label: "In stock",
       className: "",
     };
-  };
+  }
 
-  const stockStatus = getStockStatus();
   const isOutOfStock = product.stock === 0;
   const isAtStockLimit = quantityInCart >= product.stock;
   const isUnavailable = isOutOfStock || isAtStockLimit;
-  const actionLabel = isOutOfStock
-    ? "Out of Stock"
-    : isAtStockLimit
-      ? "Max in cart"
-      : "Add to Cart";
+  let actionLabel = "Add to Cart";
+  if (isOutOfStock) {
+    actionLabel = "Out of Stock";
+  } else if (isAtStockLimit) {
+    actionLabel = "Max in cart";
+  }
+
+  let imageNote = null;
+  if (product.imageCredit) {
+    imageNote = (
+      <p className="product-card__image-note">
+        Photo:{" "}
+        <a
+          href={product.imageCredit.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer">
+          {product.imageCredit.title}
+        </a>{" "}
+        by{" "}
+        <a
+          href={product.imageCredit.authorUrl}
+          target="_blank"
+          rel="noopener noreferrer">
+          {product.imageCredit.author}
+        </a>{" "}
+        ·{" "}
+        <a
+          href={product.imageCredit.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer">
+          {product.imageCredit.license}
+        </a>
+      </p>
+    );
+  } else if (product.imageIsRepresentative) {
+    imageNote = (
+      <p className="product-card__image-note">Representative photo</p>
+    );
+  }
 
   return (
     <Card as="article" className="product-card">
@@ -82,33 +112,7 @@ function ProductCard({
           </Link>
         </Card.Title>
         <p className="product-brand">{product.brand}</p>
-        {product.imageCredit ? (
-          <p className="product-card__image-note">
-            Photo:{" "}
-            <a
-              href={product.imageCredit.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer">
-              {product.imageCredit.title}
-            </a>{" "}
-            by{" "}
-            <a
-              href={product.imageCredit.authorUrl}
-              target="_blank"
-              rel="noopener noreferrer">
-              {product.imageCredit.author}
-            </a>{" "}
-            ·{" "}
-            <a
-              href={product.imageCredit.licenseUrl}
-              target="_blank"
-              rel="noopener noreferrer">
-              {product.imageCredit.license}
-            </a>
-          </p>
-        ) : product.imageIsRepresentative ? (
-          <p className="product-card__image-note">Representative photo</p>
-        ) : null}
+        {imageNote}
         <span
           className="product-rating"
           role="img"
