@@ -2,8 +2,6 @@ import { Container } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 
 import AppNavbar from "../components/Navbar";
-import { formatPrice } from "../utils/formatPrice";
-
 function ProductDetails({
   products,
   onAddToCart,
@@ -119,7 +117,7 @@ function ProductDetails({
               </button>
 
               <div className="product-details__price-row">
-                <strong>{formatPrice(product.price)}</strong>
+                <strong>₹{product.price.toLocaleString("en-IN")}</strong>
                 <span className={isOutOfStock ? "stock-status stock-status--out" : "stock-status"}>
                   {stockLabel}
                 </span>

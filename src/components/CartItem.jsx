@@ -1,7 +1,5 @@
 import { Card, Button, Row, Col } from "react-bootstrap";
 
-import { formatPrice } from "../utils/formatPrice";
-
 function CartItem({ item, onUpdateQuantity }) {
   return (
     <Card as="article" className="cart-item mb-3">
@@ -21,7 +19,7 @@ function CartItem({ item, onUpdateQuantity }) {
           <Col xs={8} md={4}>
             <h2>{item.name}</h2>
             <p className="cart-item__brand">{item.brand}</p>
-            <strong>{formatPrice(item.price)}</strong>
+            <strong>₹{item.price.toLocaleString("en-IN")}</strong>
           </Col>
 
           <Col xs={7} md={3}>
@@ -52,7 +50,7 @@ function CartItem({ item, onUpdateQuantity }) {
 
           <Col xs={5} md={3} className="text-end">
             <strong className="cart-line-total">
-              {formatPrice(item.price * item.quantity)}
+              ₹{(item.price * item.quantity).toLocaleString("en-IN")}
             </strong>
           </Col>
         </Row>

@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import AppNavbar from "../components/Navbar";
-import { formatPrice } from "../utils/formatPrice";
 import { changeUserRole } from "../redux/userSlice.js";
 import { productDeleted } from "../redux/productsSlice.js";
 
@@ -58,7 +57,7 @@ function Admin({ cartCount }) {
                       <td>{product.name}</td>
                       <td>{product.brand}</td>
                       <td>{product.category}</td>
-                      <td>{formatPrice(product.price)}</td>
+                      <td>₹{product.price.toLocaleString("en-IN")}</td>
                       <td>{product.stock}</td>
                       <td className="d-flex gap-2">
                         <Link className="btn btn-sm btn-outline-primary" to={`/admin/products/${product.id}/edit`}>Edit</Link>

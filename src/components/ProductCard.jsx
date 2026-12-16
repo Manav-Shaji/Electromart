@@ -1,8 +1,6 @@
 import { Card, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
-import { formatPrice } from "../utils/formatPrice";
-
 function ProductCard({
   product,
   onAddToCart,
@@ -123,7 +121,7 @@ function ProductCard({
           {product.rating} <span aria-hidden="true">/ 5</span>
         </span>
         <p className="product-description">{product.description}</p>
-        <p className="product-price">{formatPrice(product.price)}</p>
+        <p className="product-price">₹{product.price.toLocaleString("en-IN")}</p>
 
         <Button
           className="mt-auto"

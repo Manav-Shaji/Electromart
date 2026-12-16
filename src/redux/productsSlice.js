@@ -3,41 +3,14 @@ import starterProducts from "../data/products.js";
 
 const STORAGE_KEY = "electromart-products";
 
-function isValidProduct(product) {
-  return (
-    product !== null &&
-    typeof product === "object" &&
-    !Array.isArray(product) &&
-    Number.isSafeInteger(product.id) &&
-    product.id > 0 &&
-    ["name", "brand", "category", "description", "image", "imageAlt"].every(
-      (field) => typeof product[field] === "string",
-    ) &&
-    Number.isFinite(product.price) &&
-    Number.isFinite(product.rating) &&
-    Number.isSafeInteger(product.stock) &&
-    product.stock >= 0
-  );
-}
-
 function loadProducts() {
   try {
     const savedProducts = localStorage.getItem(STORAGE_KEY);
     if (!savedProducts) {
       return starterProducts;
     }
-
-    const products = JSON.parse(savedProducts);
-    if (!Array.isArray(products)) {
-      throw new TypeError("Saved ElectroMart products must be a list.");
-    }
-    const validProducts = products.filter(isValidProduct);
-    if (validProducts.length !== products.length) {
-      console.warn("Some invalid ElectroMart products were ignored.");
-    }
-    return validProducts;
-  } catch (error) {
-    console.error("Could not read saved ElectroMart products.", error);
+    return JSON.parse(savedProducts) || starterProducts;
+  } catch {
     return starterProducts;
   }
 }

@@ -1,7 +1,5 @@
 import { Card } from "react-bootstrap";
 
-import { formatPrice } from "../utils/formatPrice";
-
 function CartSummary({ cart }) {
   const distinctProducts = cart.length;
 
@@ -29,7 +27,7 @@ function CartSummary({ cart }) {
 
         <div className="summary-total">
           <span>Subtotal</span>
-          <strong>{formatPrice(totalPrice)}</strong>
+          <strong>₹{totalPrice.toLocaleString("en-IN")}</strong>
         </div>
         <p className="summary-note">
           Taxes and delivery details are shown before checkout.
