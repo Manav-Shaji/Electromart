@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-export const USER_ROLES = ["admin", "user"];
+export const USER_ROLES = ["admin", "seller", "user"];
 export const DEMO_ADMIN_EMAIL = "admin@electromart.demo";
 
 function getUserKey(state) {

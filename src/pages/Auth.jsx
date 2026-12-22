@@ -73,7 +73,7 @@ function Auth({ cartCount }) {
         email: account.email,
         phone: account.phone || "",
         location: account.location || "",
-        role: account.role === "admin" ? "admin" : "user",
+        role: account.role || "user",
       }),
     );
     toast.success("Login successful.");

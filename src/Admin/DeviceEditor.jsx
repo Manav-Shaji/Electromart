@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import AppNavbar from "../components/Navbar";
 import { productAdded, productUpdated } from "../redux/productsSlice.js";
 
 const initialValues = {
@@ -45,15 +44,21 @@ const productSchema = Yup.object({
   description: Yup.string().trim().required("Description is required."),
 });
 
-function AdminAddProduct({ cartCount }) {
+function DeviceEditor() {
   const { id } = useParams();
+  const currentUser = useSelector((state) => state.user.currentUser);
   const product = useSelector((state) =>
     state.products.find((item) => item.id === Number(id)),
   );
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  if (id && !product) {
+  if (
+    id &&
+    (!product ||
+      (currentUser?.role === "seller" &&
+        product.sellerEmail !== currentUser.email))
+  ) {
     return <Navigate to="/admin" replace />;
   }
 
@@ -62,6 +67,7 @@ function AdminAddProduct({ cartCount }) {
     const updatedProduct = {
       ...values,
       ...(product ? { id: product.id } : {}),
+      sellerEmail: product?.sellerEmail || currentUser?.email,
       name,
       brand: values.brand.trim(),
       category: values.category.trim(),
@@ -78,12 +84,11 @@ function AdminAddProduct({ cartCount }) {
     } else {
       toast.success("Product added to the catalog.");
     }
-    navigate("/admin");
+    navigate("/devices");
   };
 
   return (
     <>
-      <AppNavbar cartCount={cartCount} />
       <main className="admin-page">
         <Container>
           <header className="account-page-heading">
@@ -156,7 +161,7 @@ function AdminAddProduct({ cartCount }) {
                     ))}
                   </Row>
                   <div className="d-flex justify-content-end gap-2 mt-4">
-                    <Button as={Link} to="/admin" variant="outline-secondary">
+                    <Button as={Link} to="/devices" variant="outline-secondary">
                       Cancel
                     </Button>
                     <Button type="submit">{product ? "Save changes" : "Save product"}</Button>
@@ -174,4 +179,4 @@ function AdminAddProduct({ cartCount }) {
   );
 }
 
-export default AdminAddProduct;
+export default DeviceEditor;

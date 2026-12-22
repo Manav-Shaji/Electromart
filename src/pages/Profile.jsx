@@ -10,6 +10,7 @@ import { updateUserProfile, userLogout } from "../redux/userSlice.js";
 function Profile({ cartCount }) {
   const user = useSelector((state) => state.user.currentUser);
   const users = useSelector((state) => state.user.users);
+  const orders = useSelector((state) => state.orders || []);
   const dispatch = useDispatch();
   const [isEditing, setIsEditing] = useState(false);
   const [profileError, setProfileError] = useState("");
@@ -65,6 +66,16 @@ function Profile({ cartCount }) {
     setIsEditing(false);
   };
 
+  const userOrders = orders
+    .filter((order) => order.userEmail === user?.email)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  const totalOrders = userOrders.length;
+  const totalSpent = userOrders.reduce(
+    (total, order) => total + Number(order.totalAmount || 0),
+    0,
+  );
+  const recentOrders = userOrders.slice(0, 3);
+
   const firstName = user.name.split(" ")[0];
   const initials = user.name
     .split(" ")
@@ -94,6 +105,14 @@ function Profile({ cartCount }) {
                 <span>
                   ElectroMart {user.role === "admin" ? "administrator" : "account"}
                 </span>
+              </div>
+              <div>
+                <strong>{totalOrders}</strong>
+                <span>Orders placed</span>
+              </div>
+              <div>
+                <strong>₹{totalSpent.toLocaleString("en-IN")}</strong>
+                <span>Total spent</span>
               </div>
             </div>
             <button type="button" className="profile-logout" onClick={handleLogout}>
@@ -165,6 +184,39 @@ function Profile({ cartCount }) {
             )}
           </div>
         </section>
+
+        {recentOrders.length > 0 && (
+          <section className="profile-orders" aria-labelledby="recent-orders">
+            <div className="profile-orders__header">
+              <div>
+                <span>My account</span>
+                <h2 id="recent-orders">Recent orders</h2>
+              </div>
+              <button
+                type="button"
+                className="profile-edit"
+                onClick={() => navigate("/")}>
+                Continue shopping
+              </button>
+            </div>
+            <div className="profile-order-list">
+              {recentOrders.map((order) => (
+                <div className="profile-order-row" key={order.id}>
+                  <div>
+                    <strong>{order.id}</strong>
+                    <span>{new Date(order.date).toLocaleString("en-IN")}</span>
+                  </div>
+                  <div>
+                    <strong>{order.totalItems} items</strong>
+                    <span>
+                      ₹{order.totalAmount.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

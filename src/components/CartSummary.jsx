@@ -1,6 +1,6 @@
 import { Card } from "react-bootstrap";
 
-function CartSummary({ cart }) {
+function CartSummary({ cart, onCheckout }) {
   const distinctProducts = cart.length;
 
   const totalUnits = cart.reduce((total, item) => total + item.quantity, 0);
@@ -32,6 +32,12 @@ function CartSummary({ cart }) {
         <p className="summary-note">
           Taxes and delivery details are shown before checkout.
         </p>
+        <button
+          type="button"
+          className="button-primary w-100"
+          onClick={onCheckout}>
+          Continue to checkout
+        </button>
       </Card.Body>
     </Card>
   );

@@ -3,13 +3,22 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import AppNavbar from "../components/Navbar";
-import { changeUserRole } from "../redux/userSlice.js";
+import {
+  changeUserRole,
+  DEMO_ADMIN_EMAIL,
+} from "../redux/userSlice.js";
 import { productDeleted } from "../redux/productsSlice.js";
 
-function Admin({ cartCount }) {
+function DeviceManagement() {
   const users = useSelector((state) => state.user.users);
   const products = useSelector((state) => state.products);
+  const currentUser = useSelector((state) => state.user.currentUser);
+  const visibleProducts =
+    currentUser?.role === "admin"
+      ? products
+      : products.filter(
+          (product) => product.sellerEmail === currentUser?.email,
+        );
   const dispatch = useDispatch();
 
   const handleRoleChange = (email, role) => {
@@ -26,13 +35,12 @@ function Admin({ cartCount }) {
 
   return (
     <>
-      <AppNavbar cartCount={cartCount} />
       <main className="admin-page">
         <Container>
           <header className="account-page-heading">
             <p className="section-eyebrow">Administration</p>
             <h1>Product list</h1>
-            <Link className="btn btn-primary mt-3" to="/admin/products/add">
+            <Link className="btn btn-primary mt-3" to="/devices/add">
               Add product
             </Link>
           </header>
@@ -51,7 +59,7 @@ function Admin({ cartCount }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {products.map((product, index) => (
+                  {visibleProducts.map((product, index) => (
                     <tr key={product.id}>
                       <td>{index + 1}</td>
                       <td>{product.name}</td>
@@ -60,7 +68,7 @@ function Admin({ cartCount }) {
                       <td>₹{product.price.toLocaleString("en-IN")}</td>
                       <td>{product.stock}</td>
                       <td className="d-flex gap-2">
-                        <Link className="btn btn-sm btn-outline-primary" to={`/admin/products/${product.id}/edit`}>Edit</Link>
+                        <Link className="btn btn-sm btn-outline-primary" to={`/devices/${product.id}/edit`}>Edit</Link>
                         <button className="btn btn-sm btn-outline-danger" type="button" onClick={() => handleDeleteProduct(product)}>Delete</button>
                       </td>
                     </tr>
@@ -69,6 +77,8 @@ function Admin({ cartCount }) {
               </Table>
             </div>
           </div>
+          {currentUser?.role === "admin" && (
+          <>
           <header className="account-page-heading mt-5">
             <p className="section-eyebrow">Administration</p>
             <h2>User list</h2>
@@ -99,6 +109,7 @@ function Admin({ cartCount }) {
                           <Form.Select
                             aria-label={`Role for ${account.name}`}
                             value={account.role}
+                            disabled={account.email === DEMO_ADMIN_EMAIL}
                             onChange={(event) =>
                               handleRoleChange(
                                 account.email,
@@ -107,6 +118,7 @@ function Admin({ cartCount }) {
                             }
                           >
                             <option value="user">User</option>
+                            <option value="seller">Seller</option>
                             <option value="admin">Admin</option>
                           </Form.Select>
                         </td>
@@ -117,6 +129,8 @@ function Admin({ cartCount }) {
               </Table>
             </div>
           </div>
+          </>
+          )}
         </Container>
       </main>
       <footer className="store-footer">
@@ -126,4 +140,4 @@ function Admin({ cartCount }) {
   );
 }
 
-export default Admin;
+export default DeviceManagement;

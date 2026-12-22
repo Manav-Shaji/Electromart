@@ -8,8 +8,13 @@ import Cart from "./pages/Cart";
 import ProductDetails from "./pages/ProductDetails";
 import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
-import Admin from "./pages/Admin";
-import AdminAddProduct from "./pages/AdminAddProduct";
+import Checkout from "./pages/Checkout.jsx";
+import OrderSuccess from "./pages/OrderSuccess.jsx";
+import ElectromartAdminLayout from "./Layouts/ElectromartAdminLayout.jsx";
+import ElectromartDashboard from "./Admin/ElectromartDashboard.jsx";
+import CustomerManagement from "./Admin/CustomerManagement.jsx";
+import DeviceManagement from "./Admin/DeviceManagement.jsx";
+import DeviceEditor from "./Admin/DeviceEditor.jsx";
 import Favorites from "./pages/Favorites";
 import Protect from "./utils/Protect";
 import Unauthorized from "./pages/Unauthorized";
@@ -147,20 +152,72 @@ function App() {
           path="/unauthorized"
           element={<Unauthorized cartCount={cartCount} />}
         />
-        <Route element={<Protect />}>
-        <Route path="/admin" element={<Admin cartCount={cartCount} />} />
-        <Route
-          path="/Admin/ListProducts"
-          element={<Admin cartCount={cartCount} />}
-        />
-        <Route
-          path="/admin/products/add"
-          element={<AdminAddProduct cartCount={cartCount} />}
-        />
-        <Route
-          path="/admin/products/:id/edit"
-          element={<AdminAddProduct cartCount={cartCount} />}
-        />
+        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+          <Route
+            path="/checkout"
+            element={
+              <Checkout cart={cart} onClearCart={() => setCart([])} />
+            }
+          />
+          <Route
+            path="/order-success/:orderId"
+            element={<OrderSuccess />}
+          />
+        </Route>
+        <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
+          <Route element={<ElectromartAdminLayout cartCount={cartCount} />}>
+            <Route
+              path="/electromart/dashboard"
+              element={
+                <ElectromartDashboard
+                  devices={products}
+                  deviceLabel="devices"
+                />
+              }
+            />
+            <Route
+              path="/devices"
+              element={<DeviceManagement />}
+            />
+            <Route
+              path="/devices/add"
+              element={<DeviceEditor />}
+            />
+            <Route
+              path="/devices/:id/edit"
+              element={<DeviceEditor />}
+            />
+            <Route element={<Protect allowedRoles={["admin"]} />}>
+              <Route
+                path="/admin/customers"
+                element={<CustomerManagement />}
+              />
+            </Route>
+            <Route
+              path="/dashboard"
+              element={<Navigate to="/electromart/dashboard" replace />}
+            />
+            <Route
+              path="/product/list"
+              element={<Navigate to="/devices" replace />}
+            />
+            <Route
+              path="/Admin/ListProducts"
+              element={<Navigate to="/devices" replace />}
+            />
+            <Route
+              path="/admin/products/add"
+              element={<Navigate to="/devices/add" replace />}
+            />
+            <Route
+              path="/admin/users"
+              element={<Navigate to="/admin/customers" replace />}
+            />
+            <Route
+              path="/admin"
+              element={<Navigate to="/electromart/dashboard" replace />}
+            />
+          </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
