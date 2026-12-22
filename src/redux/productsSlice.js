@@ -32,8 +32,21 @@ const productsSlice = createSlice({
     productDeleted(state, action) {
       return state.filter((product) => product.id !== action.payload);
     },
+    stockPurchased(state, action) {
+      action.payload.forEach((item) => {
+        const product = state.find((device) => device.id === item.id);
+        if (product) {
+          product.stock = Math.max(0, product.stock - item.quantity);
+        }
+      });
+    },
   },
 });
 
-export const { productAdded, productUpdated, productDeleted } = productsSlice.actions;
+export const {
+  productAdded,
+  productUpdated,
+  productDeleted,
+  stockPurchased,
+} = productsSlice.actions;
 export default productsSlice.reducer;

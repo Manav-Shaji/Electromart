@@ -103,13 +103,15 @@ function AppNavbar({ cartCount = 0 }) {
                 aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>
                 {theme === "light" ? "Dark" : "Light"}
               </button>
-              {user?.role === "admin" && (
+              {["admin", "seller"].includes(user?.role) && (
                 <NavDropdown
                   title="Admin"
                   id="electromart-admin-menu"
                   align="end">
-                  <NavDropdown.Item as={NavLink} to="/admin">
-                    Product list
+                  <NavDropdown.Item
+                    as={NavLink}
+                    to="/electromart/dashboard">
+                    ElectroMart dashboard
                   </NavDropdown.Item>
                 </NavDropdown>
               )}

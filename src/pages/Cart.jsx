@@ -1,11 +1,12 @@
 import { Row, Col } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import AppNavbar from "../components/Navbar";
 import CartItem from "../components/CartItem";
 import CartSummary from "../components/CartSummary";
 
 function Cart({ cart, cartCount, onUpdateQuantity }) {
+  const navigate = useNavigate();
   let cartHeading = "Your next favorite is just around the corner.";
   if (cartCount === 1) {
     cartHeading = "1 item ready when you are.";
@@ -36,7 +37,10 @@ function Cart({ cart, cartCount, onUpdateQuantity }) {
               ))}
             </Col>
             <Col xs={12} lg={4}>
-              <CartSummary cart={cart} />
+              <CartSummary
+                cart={cart}
+                onCheckout={() => navigate("/checkout")}
+              />
             </Col>
           </Row>
         ) : (
