@@ -1,4 +1,5 @@
 import { Row, Col } from "react-bootstrap";
+import { ShoppingCart } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 import AppNavbar from "../components/Navbar";
@@ -45,21 +46,7 @@ function Cart({ cart, cartCount, onUpdateQuantity }) {
           </Row>
         ) : (
           <div className="empty-cart">
-            <svg
-              className="empty-cart__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true">
-              <path
-                d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="10" cy="20" r="1.3" fill="currentColor" />
-              <circle cx="18" cy="20" r="1.3" fill="currentColor" />
-            </svg>
+            <ShoppingCart className="empty-cart__icon" aria-hidden="true" />
             <h2>Your cart is taking a breather.</h2>
             <p>Take a look around and find something you'll love using.</p>
             <Link to="/" className="button-primary">

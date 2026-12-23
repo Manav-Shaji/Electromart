@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Container } from "react-bootstrap";
+import { ArrowRight, Package, ShieldCheck, Sparkles } from "lucide-react";
 
 import AppNavbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
@@ -111,15 +112,7 @@ function Home({
               </p>
               <a className="button-primary" href="#catalog">
                 Explore the collection
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M5 12h14m-6-6 6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <ArrowRight aria-hidden="true" />
               </a>
             </div>
             <div className="hero-visual">
@@ -137,56 +130,15 @@ function Home({
 
           <section className="benefit-strip" aria-label="Shopping highlights">
             <div className="benefit">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="m12 3 7 3v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="m9 12 2 2 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ShieldCheck aria-hidden="true" />
               <span>Clear, honest product details</span>
             </div>
             <div className="benefit">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Package aria-hidden="true" />
               <span>Know what's in stock</span>
             </div>
             <div className="benefit">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
+              <Sparkles aria-hidden="true" />
               <span>Find a fit for your everyday</span>
             </div>
           </section>

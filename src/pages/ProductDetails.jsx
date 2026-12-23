@@ -1,4 +1,5 @@
 import { Container } from "react-bootstrap";
+import { ArrowRight, Star } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import AppNavbar from "../components/Navbar";
@@ -96,9 +97,7 @@ function ProductDetails({
               <h1>{product.name}</h1>
 
               <div className="product-details__rating" aria-label={`${product.rating} out of 5 stars`}>
-                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path d="m10 1.8 2.5 5.1 5.6.8-4.1 4 .97 5.6L10 14.65l-4.97 2.62.95-5.58-4.05-3.96 5.6-.82L10 1.8Z" />
-                </svg>
+                <Star fill="currentColor" aria-hidden="true" />
                 <strong>{product.rating}</strong>
                 <span>out of 5</span>
               </div>
@@ -130,15 +129,7 @@ function ProductDetails({
                 onClick={() => onAddToCart(product)}>
                 {actionLabel}
                 {!isUnavailable && (
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M5 12h14m-6-6 6 6-6 6"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ArrowRight aria-hidden="true" />
                 )}
               </button>
 

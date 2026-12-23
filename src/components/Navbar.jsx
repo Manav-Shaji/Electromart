@@ -1,4 +1,5 @@
 import { Container, Navbar, Nav, NavDropdown } from "react-bootstrap";
+import { Grid2X2, UserRound } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -27,32 +28,7 @@ function AppNavbar({ cartCount = 0 }) {
       <Navbar expand="lg" className="store-nav">
         <Container>
           <Navbar.Brand as={NavLink} to="/">
-            <svg
-              className="brand-mark"
-              viewBox="0 0 32 32"
-              fill="none"
-              aria-hidden="true">
-              <rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor" />
-              <rect
-                x="18"
-                y="3"
-                width="11"
-                height="11"
-                rx="3"
-                fill="currentColor"
-                opacity=".55"
-              />
-              <rect
-                x="3"
-                y="18"
-                width="11"
-                height="11"
-                rx="3"
-                fill="currentColor"
-                opacity=".55"
-              />
-              <rect x="18" y="18" width="11" height="11" rx="3" fill="currentColor" />
-            </svg>
+            <Grid2X2 className="brand-mark" aria-hidden="true" />
             ElectroMart
           </Navbar.Brand>
 
@@ -76,15 +52,7 @@ function AppNavbar({ cartCount = 0 }) {
                 Favorites
               </Nav.Link>
               <Nav.Link as={NavLink} to="/profile" className="account-link">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.7" />
-                  <path
-                    d="M5.5 20c.8-4 3-6 6.5-6s5.7 2 6.5 6"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <UserRound aria-hidden="true" />
                 <span>{accountLabel}</span>
               </Nav.Link>
               {user ? (

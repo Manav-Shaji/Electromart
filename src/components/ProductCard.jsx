@@ -1,4 +1,5 @@
 import { Card, Button } from "react-bootstrap";
+import { Heart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function ProductCard({
@@ -95,9 +96,10 @@ function ProductCard({
           aria-pressed={isFavorite}
           onClick={() => onToggleFavorite(product.id)}
         >
-          <svg viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} aria-hidden="true">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-          </svg>
+          <Heart
+            fill={isFavorite ? "currentColor" : "none"}
+            aria-hidden="true"
+          />
         </button>
       </div>
       <Card.Body className="d-flex flex-column">
@@ -115,9 +117,7 @@ function ProductCard({
           className="product-rating"
           role="img"
           aria-label={`Rated ${product.rating} out of 5`}>
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="m10 1.8 2.5 5.1 5.6.8-4.1 4 .97 5.6L10 14.65l-4.97 2.62.95-5.58-4.05-3.96 5.6-.82L10 1.8Z" />
-          </svg>
+          <Star fill="currentColor" aria-hidden="true" />
           {product.rating} <span aria-hidden="true">/ 5</span>
         </span>
         <p className="product-description">{product.description}</p>

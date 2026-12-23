@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import { LogOut } from "lucide-react";
 
 import AppNavbar from "../components/Navbar";
 
@@ -116,9 +117,7 @@ function Profile({ cartCount }) {
               </div>
             </div>
             <button type="button" className="profile-logout" onClick={handleLogout}>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M10 5H5v14h5M14 8l4 4-4 4m4-4H9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <LogOut aria-hidden="true" />
               Logout
             </button>
           </aside>
